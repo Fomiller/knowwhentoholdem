@@ -13,3 +13,11 @@ import? 'just/golden.just'
 import? 'just/service.just'
 
 # ===== ADD YOUR OWN IMPORTS AND RECIPES BELOW THIS LINE — preserved across regeneration =====
+
+# Build the browser bundle into dist/.
+web:
+    nix shell nixpkgs#binaryen nixpkgs#brotli -c scripts/build-web.sh dist
+
+# Build the bundle and serve it on :8080.
+serve: web
+    STATIC_DIR=dist cargo run -p server --release
