@@ -21,7 +21,7 @@ wasm-opt -Oz \
   --enable-bulk-memory --enable-nontrapping-float-to-int --enable-sign-ext \
   --enable-reference-types --enable-mutable-globals \
   -o "$out/client_bg.wasm" "$out/client_bg.wasm"
-cp web/index.html "$out/"
+cp src/client/index.html "$out/"
 
 for f in "$out"/*.wasm "$out"/*.js "$out"/*.html; do
   brotli -f -q 11 -o "$f.br" "$f"
