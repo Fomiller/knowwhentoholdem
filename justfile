@@ -11,6 +11,7 @@ default:
 
 import? 'just/golden.just'
 import? 'just/service.just'
+import? 'just/infra.just'
 
 # ===== ADD YOUR OWN IMPORTS AND RECIPES BELOW THIS LINE — preserved across regeneration =====
 

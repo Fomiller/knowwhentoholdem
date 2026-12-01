@@ -144,9 +144,81 @@
         "type": "github"
       }
     },
+    "flake-utils_17": {
+      "inputs": {
+        "systems": "systems_17"
+      },
+      "locked": {
+        "lastModified": 1731533236,
+        "narHash": "sha256-l0KFg5HjrsfsO/JpG+r7fRrqm12kzFHyUHqHCVpMMbI=",
+        "owner": "numtide",
+        "repo": "flake-utils",
+        "rev": "11707dc2f618dd54ca8739b309ec4fc024de578b",
+        "type": "github"
+      },
+      "original": {
+        "owner": "numtide",
+        "repo": "flake-utils",
+        "type": "github"
+      }
+    },
+    "flake-utils_18": {
+      "inputs": {
+        "systems": "systems_18"
+      },
+      "locked": {
+        "lastModified": 1731533236,
+        "narHash": "sha256-l0KFg5HjrsfsO/JpG+r7fRrqm12kzFHyUHqHCVpMMbI=",
+        "owner": "numtide",
+        "repo": "flake-utils",
+        "rev": "11707dc2f618dd54ca8739b309ec4fc024de578b",
+        "type": "github"
+      },
+      "original": {
+        "owner": "numtide",
+        "repo": "flake-utils",
+        "type": "github"
+      }
+    },
+    "flake-utils_19": {
+      "inputs": {
+        "systems": "systems_19"
+      },
+      "locked": {
+        "lastModified": 1731533236,
+        "narHash": "sha256-l0KFg5HjrsfsO/JpG+r7fRrqm12kzFHyUHqHCVpMMbI=",
+        "owner": "numtide",
+        "repo": "flake-utils",
+        "rev": "11707dc2f618dd54ca8739b309ec4fc024de578b",
+        "type": "github"
+      },
+      "original": {
+        "owner": "numtide",
+        "repo": "flake-utils",
+        "type": "github"
+      }
+    },
     "flake-utils_2": {
       "inputs": {
         "systems": "systems_2"
+      },
+      "locked": {
+        "lastModified": 1731533236,
+        "narHash": "sha256-l0KFg5HjrsfsO/JpG+r7fRrqm12kzFHyUHqHCVpMMbI=",
+        "owner": "numtide",
+        "repo": "flake-utils",
+        "rev": "11707dc2f618dd54ca8739b309ec4fc024de578b",
+        "type": "github"
+      },
+      "original": {
+        "owner": "numtide",
+        "repo": "flake-utils",
+        "type": "github"
+      }
+    },
+    "flake-utils_20": {
+      "inputs": {
+        "systems": "systems_20"
       },
       "locked": {
         "lastModified": 1731533236,
@@ -299,17 +371,17 @@
       },
       "locked": {
         "dir": "golden-argocd",
-        "lastModified": 1788139449,
-        "narHash": "sha256-2AeGReyPeTqqy180JOcL9nqrTOgiMy4HVPnxnl+Bcw4=",
+        "lastModified": 1796127000,
+        "narHash": "sha256-IBfbsqu7scynfaQPdVDNAy6bXG54jYQgdRYevGDaNUg=",
         "owner": "Fomiller",
         "repo": "flake-hub",
-        "rev": "adff433a3007c8fbe05d5b3fcd04b952ae0db030",
+        "rev": "1d749d85bb83e182441b70093a7f4a6c0429c55b",
         "type": "github"
       },
       "original": {
         "dir": "golden-argocd",
         "owner": "Fomiller",
-        "ref": "refs/tags/golden-argocd-0.20.0",
+        "ref": "refs/tags/golden-argocd-0.21.0",
         "repo": "flake-hub",
         "type": "github"
       }
@@ -330,6 +402,25 @@
       },
       "parent": [
         "golden-argocd"
+      ]
+    },
+    "golden-base_10": {
+      "inputs": {
+        "flake-utils": "flake-utils_20",
+        "golden-engine": "golden-engine_19",
+        "nixpkgs": "nixpkgs_17"
+      },
+      "locked": {
+        "path": "../golden-base",
+        "type": "path"
+      },
+      "original": {
+        "path": "../golden-base",
+        "type": "path"
+      },
+      "parent": [
+        "golden-service",
+        "golden-github"
       ]
     },
     "golden-base_2": {
@@ -398,17 +489,17 @@
       },
       "locked": {
         "dir": "golden-base",
-        "lastModified": 1796121623,
-        "narHash": "sha256-8DAPoNdsGJ7YOS7YpEL4ixDdERxVO2y3rzZGbenBvno=",
+        "lastModified": 1796127000,
+        "narHash": "sha256-IBfbsqu7scynfaQPdVDNAy6bXG54jYQgdRYevGDaNUg=",
         "owner": "Fomiller",
         "repo": "flake-hub",
-        "rev": "9722461739df73cee0a8a4712f99ca372798c6d1",
+        "rev": "1d749d85bb83e182441b70093a7f4a6c0429c55b",
         "type": "github"
       },
       "original": {
         "dir": "golden-base",
         "owner": "Fomiller",
-        "ref": "refs/tags/golden-base-0.8.0",
+        "ref": "refs/tags/golden-base-0.9.0",
         "repo": "flake-hub",
         "type": "github"
       }
@@ -446,7 +537,7 @@
         "type": "path"
       },
       "parent": [
-        "golden-service"
+        "golden-infra"
       ]
     },
     "golden-base_8": {
@@ -464,8 +555,26 @@
         "type": "path"
       },
       "parent": [
-        "golden-service",
+        "golden-infra",
         "golden-github"
+      ]
+    },
+    "golden-base_9": {
+      "inputs": {
+        "flake-utils": "flake-utils_18",
+        "golden-engine": "golden-engine_17",
+        "nixpkgs": "nixpkgs_16"
+      },
+      "locked": {
+        "path": "../golden-base",
+        "type": "path"
+      },
+      "original": {
+        "path": "../golden-base",
+        "type": "path"
+      },
+      "parent": [
+        "golden-service"
       ]
     },
     "golden-engine": {
@@ -485,17 +594,17 @@
     "golden-engine_10": {
       "locked": {
         "dir": "golden-engine",
-        "lastModified": 1796121623,
-        "narHash": "sha256-8DAPoNdsGJ7YOS7YpEL4ixDdERxVO2y3rzZGbenBvno=",
+        "lastModified": 1796127000,
+        "narHash": "sha256-IBfbsqu7scynfaQPdVDNAy6bXG54jYQgdRYevGDaNUg=",
         "owner": "Fomiller",
         "repo": "flake-hub",
-        "rev": "9722461739df73cee0a8a4712f99ca372798c6d1",
+        "rev": "1d749d85bb83e182441b70093a7f4a6c0429c55b",
         "type": "github"
       },
       "original": {
         "dir": "golden-engine",
         "owner": "Fomiller",
-        "ref": "refs/tags/golden-engine-0.6.0",
+        "ref": "refs/tags/golden-engine-0.7.0",
         "repo": "flake-hub",
         "type": "github"
       }
@@ -537,7 +646,7 @@
         "type": "path"
       },
       "parent": [
-        "golden-service",
+        "golden-infra",
         "golden-base"
       ]
     },
@@ -551,7 +660,7 @@
         "type": "path"
       },
       "parent": [
-        "golden-service"
+        "golden-infra"
       ]
     },
     "golden-engine_15": {
@@ -564,7 +673,7 @@
         "type": "path"
       },
       "parent": [
-        "golden-service",
+        "golden-infra",
         "golden-github",
         "golden-base"
       ]
@@ -579,8 +688,50 @@
         "type": "path"
       },
       "parent": [
-        "golden-service",
+        "golden-infra",
         "golden-github"
+      ]
+    },
+    "golden-engine_17": {
+      "locked": {
+        "path": "../golden-engine",
+        "type": "path"
+      },
+      "original": {
+        "path": "../golden-engine",
+        "type": "path"
+      },
+      "parent": [
+        "golden-service",
+        "golden-base"
+      ]
+    },
+    "golden-engine_18": {
+      "locked": {
+        "path": "../golden-engine",
+        "type": "path"
+      },
+      "original": {
+        "path": "../golden-engine",
+        "type": "path"
+      },
+      "parent": [
+        "golden-service"
+      ]
+    },
+    "golden-engine_19": {
+      "locked": {
+        "path": "../golden-engine",
+        "type": "path"
+      },
+      "original": {
+        "path": "../golden-engine",
+        "type": "path"
+      },
+      "parent": [
+        "golden-service",
+        "golden-github",
+        "golden-base"
       ]
     },
     "golden-engine_2": {
@@ -594,6 +745,20 @@
       },
       "parent": [
         "golden-argocd"
+      ]
+    },
+    "golden-engine_20": {
+      "locked": {
+        "path": "../golden-engine",
+        "type": "path"
+      },
+      "original": {
+        "path": "../golden-engine",
+        "type": "path"
+      },
+      "parent": [
+        "golden-service",
+        "golden-github"
       ]
     },
     "golden-engine_3": {
@@ -777,8 +942,52 @@
         "type": "path"
       },
       "parent": [
+        "golden-infra"
+      ]
+    },
+    "golden-github_5": {
+      "inputs": {
+        "flake-utils": "flake-utils_19",
+        "golden-base": "golden-base_10",
+        "golden-engine": "golden-engine_20",
+        "nixpkgs": "nixpkgs_18"
+      },
+      "locked": {
+        "path": "../golden-github",
+        "type": "path"
+      },
+      "original": {
+        "path": "../golden-github",
+        "type": "path"
+      },
+      "parent": [
         "golden-service"
       ]
+    },
+    "golden-infra": {
+      "inputs": {
+        "flake-utils": "flake-utils_13",
+        "golden-base": "golden-base_7",
+        "golden-engine": "golden-engine_14",
+        "golden-github": "golden-github_4",
+        "nixpkgs": "nixpkgs_15"
+      },
+      "locked": {
+        "dir": "golden-infra",
+        "lastModified": 1796127000,
+        "narHash": "sha256-IBfbsqu7scynfaQPdVDNAy6bXG54jYQgdRYevGDaNUg=",
+        "owner": "Fomiller",
+        "repo": "flake-hub",
+        "rev": "1d749d85bb83e182441b70093a7f4a6c0429c55b",
+        "type": "github"
+      },
+      "original": {
+        "dir": "golden-infra",
+        "owner": "Fomiller",
+        "ref": "refs/tags/golden-infra-0.9.0",
+        "repo": "flake-hub",
+        "type": "github"
+      }
     },
     "golden-service": {
       "inputs": {
@@ -802,11 +1011,11 @@
     },
     "golden-service_2": {
       "inputs": {
-        "flake-utils": "flake-utils_13",
-        "golden-base": "golden-base_7",
-        "golden-engine": "golden-engine_14",
-        "golden-github": "golden-github_4",
-        "nixpkgs": "nixpkgs_15"
+        "flake-utils": "flake-utils_17",
+        "golden-base": "golden-base_9",
+        "golden-engine": "golden-engine_18",
+        "golden-github": "golden-github_5",
+        "nixpkgs": "nixpkgs_19"
       },
       "locked": {
         "dir": "golden-service",
@@ -939,11 +1148,59 @@
     },
     "nixpkgs_16": {
       "locked": {
-        "lastModified": 1795911899,
-        "narHash": "sha256-OKvZpNQnLc24N/vuklyiHDYmFT4ZQRb5b3Rovh1/Hkg=",
+        "lastModified": 1786599213,
+        "narHash": "sha256-yNJd40f11EzXBjSByCB7IPpeFFAdeoSKKM67dGkfFoU=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "e713fda5ec9fad59317d86214b1ee646a11896ea",
+        "rev": "0e251e24a4f24e036a084b6b4b2d2491af4167f4",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "ref": "nixos-unstable",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
+    "nixpkgs_17": {
+      "locked": {
+        "lastModified": 1786599213,
+        "narHash": "sha256-yNJd40f11EzXBjSByCB7IPpeFFAdeoSKKM67dGkfFoU=",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "0e251e24a4f24e036a084b6b4b2d2491af4167f4",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "ref": "nixos-unstable",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
+    "nixpkgs_18": {
+      "locked": {
+        "lastModified": 1786599213,
+        "narHash": "sha256-yNJd40f11EzXBjSByCB7IPpeFFAdeoSKKM67dGkfFoU=",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "0e251e24a4f24e036a084b6b4b2d2491af4167f4",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "ref": "nixos-unstable",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
+    "nixpkgs_19": {
+      "locked": {
+        "lastModified": 1786599213,
+        "narHash": "sha256-yNJd40f11EzXBjSByCB7IPpeFFAdeoSKKM67dGkfFoU=",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "0e251e24a4f24e036a084b6b4b2d2491af4167f4",
         "type": "github"
       },
       "original": {
@@ -960,6 +1217,22 @@
         "owner": "NixOS",
         "repo": "nixpkgs",
         "rev": "0e251e24a4f24e036a084b6b4b2d2491af4167f4",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "ref": "nixos-unstable",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
+    "nixpkgs_20": {
+      "locked": {
+        "lastModified": 1795911899,
+        "narHash": "sha256-OKvZpNQnLc24N/vuklyiHDYmFT4ZQRb5b3Rovh1/Hkg=",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "e713fda5ec9fad59317d86214b1ee646a11896ea",
         "type": "github"
       },
       "original": {
@@ -1088,8 +1361,9 @@
         "golden-base": "golden-base_5",
         "golden-engine": "golden-engine_10",
         "golden-github": "golden-github_3",
+        "golden-infra": "golden-infra",
         "golden-service": "golden-service_2",
-        "nixpkgs": "nixpkgs_16"
+        "nixpkgs": "nixpkgs_20"
       }
     },
     "systems": {
@@ -1212,7 +1486,67 @@
         "type": "github"
       }
     },
+    "systems_17": {
+      "locked": {
+        "lastModified": 1681028828,
+        "narHash": "sha256-Vy1rq5AaRuLzOxct8nz4T6wlgyUR7zLU309k9mBC768=",
+        "owner": "nix-systems",
+        "repo": "default",
+        "rev": "da67096a3b9bf56a91d16901293e51ba5b49a27e",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nix-systems",
+        "repo": "default",
+        "type": "github"
+      }
+    },
+    "systems_18": {
+      "locked": {
+        "lastModified": 1681028828,
+        "narHash": "sha256-Vy1rq5AaRuLzOxct8nz4T6wlgyUR7zLU309k9mBC768=",
+        "owner": "nix-systems",
+        "repo": "default",
+        "rev": "da67096a3b9bf56a91d16901293e51ba5b49a27e",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nix-systems",
+        "repo": "default",
+        "type": "github"
+      }
+    },
+    "systems_19": {
+      "locked": {
+        "lastModified": 1681028828,
+        "narHash": "sha256-Vy1rq5AaRuLzOxct8nz4T6wlgyUR7zLU309k9mBC768=",
+        "owner": "nix-systems",
+        "repo": "default",
+        "rev": "da67096a3b9bf56a91d16901293e51ba5b49a27e",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nix-systems",
+        "repo": "default",
+        "type": "github"
+      }
+    },
     "systems_2": {
+      "locked": {
+        "lastModified": 1681028828,
+        "narHash": "sha256-Vy1rq5AaRuLzOxct8nz4T6wlgyUR7zLU309k9mBC768=",
+        "owner": "nix-systems",
+        "repo": "default",
+        "rev": "da67096a3b9bf56a91d16901293e51ba5b49a27e",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nix-systems",
+        "repo": "default",
+        "type": "github"
+      }
+    },
+    "systems_20": {
       "locked": {
         "lastModified": 1681028828,
         "narHash": "sha256-Vy1rq5AaRuLzOxct8nz4T6wlgyUR7zLU309k9mBC768=",
