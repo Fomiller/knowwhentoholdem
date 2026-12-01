@@ -1,7 +1,12 @@
 # Written once, then it is yours. `nix run .#generate` never touches it again.
 #
 # dev overrides, layered on ../values.app.base.yaml. Only keys that differ
-# from the base belong here. The deployed image tag is the usual one:
-#
-#   image:
-#     tag: v1.2.3
+# from the base belong here.
+
+# Kargo rewrites image.tag on every promotion. It only replaces the key, so the
+# key has to exist.
+image:
+  tag: 0.1.0
+
+ingressRoute:
+  host: knowwhentoholdem.fomiller.com

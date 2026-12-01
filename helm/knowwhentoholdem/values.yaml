@@ -2,15 +2,22 @@
 
 replicas: 1
 
-# A hello-world until the repo has an image of its own. http-echo takes the
-# port on the command line, so it serves on whatever port the chart declares.
 image:
-  repository: hashicorp/http-echo
-  tag: "1.0"
+  repository: 695434033664.dkr.ecr.us-east-1.amazonaws.com/knowwhentoholdem
+  tag: ""
 
-args:
-  - -listen=:8080
-  - -text=hello from knowwhentoholdem
+resources:
+  requests:
+    cpu: 10m
+    memory: 32Mi
+  limits:
+    memory: 128Mi
+
+# Off unless an overlay sets a host. The Cloudflare tunnel only forwards a
+# hostname that homelab lists in public_hostnames.
+ingressRoute:
+  host: ""
+  entryPoint: web
 
 # Empty here on purpose. The default image is public and needs no credential.
 # An overlay pulling from a private registry names its own Secret — see
