@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>knowwhentoholdem</title>
+<style>html,body{margin:0;height:100%;background:#0f5132;overscroll-behavior:none;touch-action:manipulation}</style>
+</head>
+<body>
+<noscript>This trainer needs JavaScript.</noscript>
+<script type="module">
+  const t0 = performance.now();
+  import init from "./client.js";
+  init().then(() => console.log(`wasm started in ${Math.round(performance.now() - t0)} ms`));
+</script>
+</body>
+</html>
