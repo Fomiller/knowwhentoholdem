@@ -103,29 +103,46 @@ fn capitalize(s: &str) -> String {
 }
 
 pub fn evaluate(cards: &[Card]) -> Hand {
+    best_hand(cards, cards.len())
+}
+
+/// Like [`evaluate`], but when hole and board cards make the same hand, the
+/// returned `cards` use as few hole cards as possible.
+pub fn evaluate_split(hole: &[Card], board: &[Card]) -> Hand {
+    let all: Vec<Card> = board.iter().chain(hole).copied().collect();
+    best_hand(&all, board.len())
+}
+
+// Cards at index `first_hole` and later are hole cards.
+fn best_hand(cards: &[Card], first_hole: usize) -> Hand {
     assert!(
         (5..=7).contains(&cards.len()),
         "evaluate needs 5 to 7 cards, got {}",
         cards.len()
     );
     let n = cards.len();
-    let mut best: Option<Hand> = None;
+    let mut best: Option<(Hand, usize)> = None;
     for a in 0..n {
         for b in a + 1..n {
             for c in b + 1..n {
                 for d in c + 1..n {
                     for e in d + 1..n {
-                        let hand =
-                            evaluate_five([cards[a], cards[b], cards[c], cards[d], cards[e]]);
-                        if best.is_none_or(|best| hand > best) {
-                            best = Some(hand);
+                        let picked = [a, b, c, d, e];
+                        let hand = evaluate_five(picked.map(|i| cards[i]));
+                        let hole_used = picked.iter().filter(|&&i| i >= first_hole).count();
+                        let better = match best {
+                            None => true,
+                            Some((b, used)) => hand > b || (hand == b && hole_used < used),
+                        };
+                        if better {
+                            best = Some((hand, hole_used));
                         }
                     }
                 }
             }
         }
     }
-    best.expect("at least one five-card hand")
+    best.expect("at least one five-card hand").0
 }
 
 fn evaluate_five(mut cards: [Card; 5]) -> Hand {
@@ -274,6 +291,24 @@ mod tests {
     #[test]
     fn ordering_matches_poker() {
         assert!(evaluate(&cards("Ah Ad Kc Qs 2d")) > evaluate(&cards("Kh Kd Ac Qs Jd")));
+    }
+
+    #[test]
+    fn ties_prefer_board_cards() {
+        let hole = cards("9h Kd");
+        let board = cards("5c 6d 7s 8h 9c");
+        let h = evaluate_split(&hole, &board);
+        assert_eq!(h.name(), "Straight, nine high");
+        assert!(h.cards.iter().all(|c| board.contains(c)), "{:?}", h.cards);
+    }
+
+    #[test]
+    fn split_uses_hole_cards_when_they_play() {
+        let hole = cards("Ah Kh");
+        let board = cards("2h 7h 9h Jc 3d");
+        let h = evaluate_split(&hole, &board);
+        assert_eq!(h.name(), "Flush, ace high");
+        assert!(h.cards.contains(&hole[0]) && h.cards.contains(&hole[1]));
     }
 
     #[test]
