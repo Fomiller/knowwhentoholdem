@@ -4,14 +4,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>knowwhentoholdem</title>
-<style>html,body{margin:0;height:100%;background:#0f5132;overscroll-behavior:none;touch-action:manipulation}</style>
+<style>html,body{margin:0;height:100%;background:#0f5132;overscroll-behavior:none;touch-action:manipulation}
+#loading{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;color:#fff;font:20px system-ui,sans-serif}</style>
 </head>
 <body>
+<div id="loading">Shuffling…</div>
 <noscript>This trainer needs JavaScript.</noscript>
 <script type="module">
   const t0 = performance.now();
   import init from "./client.js";
-  init().then(() => console.log(`wasm started in ${Math.round(performance.now() - t0)} ms`));
+  init().then(() => {
+    document.getElementById("loading")?.remove();
+    console.log(`wasm started in ${Math.round(performance.now() - t0)} ms`);
+  }).catch((error) => {
+    document.getElementById("loading").textContent = "This browser cannot run the trainer.";
+    console.error(error);
+  });
 </script>
 </body>
 </html>
