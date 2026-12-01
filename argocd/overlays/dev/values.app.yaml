@@ -6,7 +6,7 @@
 # Kargo rewrites image.tag on every promotion. It only replaces the key, so the
 # key has to exist.
 image:
-  tag: 0.1.0
+  tag: 0.1.0@sha256:7b759b5939d772d1568a61acb6c1b27bc0a2bdfda38fa3d518f1d1c2981e59a9
 
 ingressRoute:
   host: knowwhentoholdem.fomiller.com
