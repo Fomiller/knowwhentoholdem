@@ -18,3 +18,8 @@ pub const MIN_TAP: f32 = 44.;
 pub const PAD: f32 = 16.;
 pub const GAP: f32 = 8.;
 pub const WIDE: f32 = 600.;
+
+pub const TIER_PREMIUM: u32 = 0x8d6e00;
+pub const TIER_STRONG: u32 = 0x2e7d32;
+pub const TIER_PLAYABLE: u32 = 0x1565c0;
+pub const TIER_FOLD: u32 = 0x37474f;

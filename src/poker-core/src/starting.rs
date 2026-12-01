@@ -75,6 +75,17 @@ impl StartingHand {
         hands
     }
 
+    pub fn chart() -> [[StartingHand; 13]; 13] {
+        let rank = |i: usize| Rank::ALL[12 - i];
+        std::array::from_fn(|row| {
+            std::array::from_fn(|col| StartingHand {
+                high: rank(row.min(col)),
+                low: rank(row.max(col)),
+                suited: col > row,
+            })
+        })
+    }
+
     pub fn notation(self) -> String {
         let mut s = String::with_capacity(3);
         s.push(self.high.char());
@@ -150,6 +161,23 @@ mod tests {
     fn sh(s: &str) -> StartingHand {
         let c = cards(s);
         StartingHand::from_cards(c[0], c[1])
+    }
+
+    #[test]
+    fn chart_layout() {
+        let chart = StartingHand::chart();
+        let at = |r: usize, c: usize| chart[r][c].notation();
+        assert_eq!(at(0, 0), "AA");
+        assert_eq!(at(0, 1), "AKs");
+        assert_eq!(at(1, 0), "AKo");
+        assert_eq!(at(12, 12), "22");
+        assert_eq!(at(0, 12), "A2s");
+        assert_eq!(at(12, 0), "A2o");
+        assert_eq!(at(4, 6), "T8s");
+        let mut seen: Vec<String> = chart.iter().flatten().map(|h| h.notation()).collect();
+        seen.sort();
+        seen.dedup();
+        assert_eq!(seen.len(), 169);
     }
 
     #[test]
