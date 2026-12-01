@@ -3,7 +3,7 @@ use poker_core::Tier;
 
 use super::cards::{button, card, card_width};
 use super::theme::*;
-use super::{Root, now};
+use super::{Root, Screen, now};
 use crate::drill::start_feedback_text;
 
 impl Root {
@@ -88,6 +88,10 @@ impl Root {
             .child(self.top_bar("Starting hands", Some(self.start.stats.streak()), cx))
             .child(div().flex().gap(px(GAP)).pt_4().children(hole))
             .child(controls)
+            .child(
+                button("groups", "Hand groups")
+                    .on_click(cx.listener(|this, _, _, cx| this.go(Screen::Groups, cx))),
+            )
             .into_any_element()
     }
 }

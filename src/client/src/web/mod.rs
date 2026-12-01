@@ -1,4 +1,5 @@
 mod cards;
+mod groups;
 mod read;
 mod start;
 mod stats_view;
@@ -28,6 +29,7 @@ enum Screen {
     Home,
     Read,
     Start,
+    Groups,
     Stats,
 }
 
@@ -157,6 +159,7 @@ impl Render for Root {
                 self.start.shown(now());
                 self.start_view(width, cx)
             }
+            Screen::Groups => self.groups_view(width, cx),
             Screen::Stats => self.stats_view(cx),
         };
         div()
