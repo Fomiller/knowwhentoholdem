@@ -7,7 +7,7 @@ cd "$root"
 
 # The CLI has to match the wasm-bindgen crate version in Cargo.lock exactly.
 version=$(awk '/^name = "wasm-bindgen"$/ {getline; gsub(/"/, "", $3); print $3}' Cargo.lock)
-bindgen="$HOME/.cargo/bin/wasm-bindgen"
+bindgen="${CARGO_HOME:-$HOME/.cargo}/bin/wasm-bindgen"
 if ! "$bindgen" --version 2>/dev/null | grep -qx "wasm-bindgen $version"; then
   cargo install wasm-bindgen-cli --version "$version" --locked
 fi

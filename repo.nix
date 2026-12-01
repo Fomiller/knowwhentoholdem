@@ -6,13 +6,21 @@
 
   github = {
     codeowners = [ "@Fomiller" ];
-    publishImage = false;
-    publishChart = false;
+    publishImage = true;
+    publishChart = true;
   };
 
   service = {
     binary = "server";
     port = 8080;
+  };
+
+  # The image also carries the wasm client, so the Dockerfile is written by hand.
+  unmanaged = [ "Dockerfile" ];
+
+  infra = {
+    dopplerProject = "knowwhentoholdem";
+    ownerEmail = "forrestmillerj@gmail.com";
   };
 
   argocd = {
