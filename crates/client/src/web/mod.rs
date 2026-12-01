@@ -64,6 +64,8 @@ impl Root {
     }
 
     fn go(&mut self, screen: Screen, cx: &mut Context<Self>) {
+        self.read.pause();
+        self.start.pause();
         self.screen = screen;
         cx.notify();
     }

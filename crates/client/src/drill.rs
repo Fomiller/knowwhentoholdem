@@ -5,6 +5,10 @@ use rand::Rng;
 
 use crate::stats::{Answer, Stats};
 
+// Faster than any real read of the cards: a tap this soon after new cards is
+// the second half of a double-tap on the button that used to be there.
+const MIN_ANSWER_MS: f64 = 150.;
+
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Street {
     Preflop,
@@ -75,10 +79,19 @@ impl ReadDrill {
         }
     }
 
+    pub fn pause(&mut self) {
+        if self.open() {
+            self.shown_at = None;
+        }
+    }
+
     pub fn answer(&mut self, picked: Category, now_ms: f64) -> bool {
         let Some(shown_at) = self.shown_at.filter(|_| self.open()) else {
             return false;
         };
+        if now_ms - shown_at < MIN_ANSWER_MS {
+            return false;
+        }
         let hand = evaluate_split(&self.deal.hole, self.visible_board());
         let ms = now_ms - shown_at;
         let answer = Answer {
@@ -147,10 +160,19 @@ impl StartDrill {
         }
     }
 
+    pub fn pause(&mut self) {
+        if self.feedback.is_none() {
+            self.shown_at = None;
+        }
+    }
+
     pub fn answer(&mut self, picked: Tier, now_ms: f64) -> bool {
         let Some(shown_at) = self.shown_at.filter(|_| self.feedback.is_none()) else {
             return false;
         };
+        if now_ms - shown_at < MIN_ANSWER_MS {
+            return false;
+        }
         let correct = self.hand.tier();
         let ms = now_ms - shown_at;
         let answer = Answer {
@@ -229,7 +251,7 @@ mod tests {
     fn preflop_takes_no_answer() {
         let mut d = read_with("Ah Kd", "2c 7d 9s Jh 3c");
         d.shown(0.);
-        assert!(!d.answer(Category::HighCard, 10.));
+        assert!(!d.answer(Category::HighCard, 500.));
         assert_eq!(d.stats.total(), 0);
     }
 
@@ -250,10 +272,10 @@ mod tests {
         let mut d = read_with("9h Kd", "9c 7d 2s Qh Kc");
         d.advance(&mut rng());
         d.shown(0.);
-        d.answer(Category::Pair, 1.);
+        d.answer(Category::Pair, 500.);
         d.advance(&mut rng());
-        d.shown(2.);
-        d.answer(Category::Pair, 3.);
+        d.shown(1000.);
+        d.answer(Category::Pair, 1500.);
         assert_eq!(d.feedback.unwrap().hand.name(), "Pair of nines");
     }
 
@@ -262,8 +284,8 @@ mod tests {
         let mut d = read_with("9h Kd", "9c 7d 2s Qh Kc");
         d.advance(&mut rng());
         d.shown(0.);
-        d.answer(Category::Pair, 1.);
-        assert!(!d.answer(Category::Flush, 2.));
+        d.answer(Category::Pair, 500.);
+        assert!(!d.answer(Category::Flush, 900.));
         assert_eq!(d.stats.total(), 1);
     }
 
@@ -271,7 +293,7 @@ mod tests {
     fn answer_before_shown_is_ignored() {
         let mut d = read_with("9h Kd", "9c 7d 2s Qh Kc");
         d.advance(&mut rng());
-        assert!(!d.answer(Category::Pair, 1.));
+        assert!(!d.answer(Category::Pair, 500.));
     }
 
     #[test]
@@ -281,7 +303,7 @@ mod tests {
         for _ in 0..3 {
             d.advance(&mut r);
             d.shown(0.);
-            d.answer(Category::Pair, 1.);
+            d.answer(Category::Pair, 500.);
         }
         assert_eq!(d.street, Street::River);
         d.advance(&mut r);
@@ -322,9 +344,53 @@ mod tests {
     fn start_drill_one_answer_per_hand() {
         let mut d = StartDrill::new(&mut rng());
         d.shown(0.);
-        assert!(d.answer(Tier::Fold, 5.));
-        assert!(!d.answer(Tier::Strong, 6.));
+        assert!(d.answer(Tier::Fold, 500.));
+        assert!(!d.answer(Tier::Strong, 900.));
         d.advance(&mut rng());
         assert!(d.feedback.is_none());
+    }
+
+    #[test]
+    fn leaving_mid_question_restarts_the_timer() {
+        let mut d = read_with("9h Kd", "9c 7d 2s Qh Kc");
+        d.advance(&mut rng());
+        d.shown(0.);
+        d.pause();
+        d.shown(40_000.);
+        assert!(d.answer(Category::Pair, 41_000.));
+        assert_eq!(d.feedback.unwrap().ms, 1000.);
+    }
+
+    #[test]
+    fn answer_too_soon_after_cards_is_ignored() {
+        let mut d = read_with("9h Kd", "9c 7d 2s Qh Kc");
+        d.advance(&mut rng());
+        d.shown(1000.);
+        assert!(!d.answer(Category::Flush, 1100.));
+        assert_eq!(d.stats.total(), 0);
+        assert!(d.answer(Category::Pair, 1400.));
+    }
+
+    #[test]
+    fn river_card_counts() {
+        let mut d = read_with("Ah Kh", "2h 7h 9c Jd 3h");
+        let mut r = rng();
+        for _ in 0..3 {
+            d.advance(&mut r);
+            d.shown(0.);
+            d.answer(Category::HighCard, 500.);
+        }
+        assert_eq!(d.feedback.unwrap().hand.category, Category::Flush);
+    }
+
+    #[test]
+    fn start_drill_pause_and_too_soon() {
+        let mut d = StartDrill::new(&mut rng());
+        d.shown(0.);
+        d.pause();
+        d.shown(10_000.);
+        assert!(!d.answer(Tier::Fold, 10_050.));
+        assert!(d.answer(Tier::Fold, 10_700.));
+        assert_eq!(d.feedback.unwrap().ms, 700.);
     }
 }
